@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Hoạt động tương tác Bài 5 Độc chất</title>
+    <style>
+      :root{
+        --bg:#081222;
+        --bg2:#0c1c33;
+        --panel:#10233d;
+        --panel2:#142c4c;
+        --line:#2b4a75;
+        --line-soft:#1e3a5f;
+        --ink:#eef3fa;
+        --muted:#a9bcd6;
+        --faint:#7e96b5;
+        --amber:#f2a93b;
+        --amber-deep:#d98a1f;
+        --amber-soft:#ffd9a0;
+        --green:#3ecf8e;
+        --green-bg:rgba(62,207,142,.13);
+        --green-line:#2a9d6c;
+        --red:#ff8a8a;
+        --red-bg:rgba(255,120,120,.12);
+        --radius:14px;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; }
+      body{
+        margin:0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color:var(--ink);
+        background:
+          radial-gradient(900px 480px at 85% -120px, rgba(38,84,140,.45), transparent 60%),
+          radial-gradient(700px 420px at -10% 30%, rgba(24,58,102,.35), transparent 60%),
+          linear-gradient(180deg, var(--bg2), var(--bg) 340px);
+        background-color:var(--bg);
+        line-height:1.55;
+        min-height:100vh;
+      }
+      button{ font-family:inherit; }
+      .wrap{ max-width:900px; margin:0 auto; padding:20px 16px 56px; }
+
+      /* ---------- Header ---------- */
+      header{ text-align:left; padding:10px 0 4px; }
+      .scene{
+        width:100%; height:auto; display:block;
+        border:1px solid var(--line-soft);
+        border-radius:18px;
+        background:linear-gradient(180deg,#0d2138,#0a1830);
+        margin-bottom:18px;
+      }
+      h1{
+        font-size:clamp(21px, 4.6vw, 30px);
+        line-height:1.3; font-weight:800; margin:0 0 8px;
+        letter-spacing:-.01em;
+      }
+      h1 .amber{ color:var(--amber); }
+      .tagline{ margin:0; color:var(--muted); font-size:15.5px; font-style:italic; }
+
+      /* ---------- Activity shell ---------- */
+      section.activity{
+        margin-top:26px;
+        background:linear-gradient(180deg, var(--panel2), var(--panel));
+        border:1px solid var(--line-soft);
+        border-radius:18px;
+        padding:20px 18px 22px;
+        position:relative;
+      }
+      section.activity.locked{ opacity:.55; }
+      section.activity.locked .body{ pointer-events:none; filter:saturate(.6); }
+      .act-head{ display:flex; gap:12px; align-items:flex-start; }
+      .act-icon{
+        flex:0 0 auto; width:44px; height:44px; border-radius:12px;
+        background:rgba(242,169,59,.14); border:1px solid rgba(242,169,59,.45);
+        display:flex; align-items:center; justify-content:center;
+      }
+      .act-icon svg{ width:26px; height:26px; }
+      h2{ font-size:19px; margin:2px 0 2px; line-height:1.35; font-weight:700; }
+      .act-sub{ color:var(--faint); font-size:13px; margin:0; }
+      .lock-note{
+        display:none; margin-top:12px; padding:10px 12px; border-radius:10px;
+        background:rgba(242,169,59,.1); border:1px dashed rgba(242,169,59,.5);
+        color:var(--amber-soft); font-size:14px;
+      }
+      section.activity.locked .lock-note{ display:block; }
+      .debai{
+        margin-top:14px; padding:12px 14px; border-radius:12px;
+        background:rgba(8,18,34,.55); border-left:4px solid var(--amber);
+      }
+      .debai .debai-label{
+        display:block; font-size:12px; font-weight:700; letter-spacing:.08em;
+        text-transform:uppercase; color:var(--amber); margin-bottom:4px;
+      }
+      .debai p{ margin:0; font-size:15px; }
+      .scenario{
+        margin-top:12px; padding:12px 14px; border-radius:12px;
+        background:rgba(38,84,140,.18); border:1px solid var(--line-soft);
+        font-size:14.5px; color:#d7e4f5;
+      }
+      .scenario strong{ color:var(--amber-soft); }
+      .act-tools{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px; }
+      .score-chip{
+        font-size:13.5px; font-weight:600; color:var(--amber-soft);
+        border:1px solid rgba(242,169,59,.45); background:rgba(242,169,59,.08);
+        padding:7px 12px; border-radius:999px;
+      }
+      .btn{
+        min-height:44px; padding:10px 18px; border-radius:11px; cursor:pointer;
+        font-size:15px; font-weight:600; border:1px solid var(--line);
+        background:#1a3560; color:var(--ink);
+        transition:background .15s, border-color .15s, transform .05s;
+      }
+      .btn:hover{ background:#21406f; }
+      .btn:active{ transform:translateY(1px); }
+      .btn.primary{ background:var(--amber); border-color:var(--amber-deep); color:#241703; }
+      .btn.primary:hover{ background:#ffb84f; }
+      .btn.ghost{ background:transparent; }
+      .btn:disabled{ opacity:.45; cursor:not-allowed; }
+      .feedback{
+        margin-top:14px; padding:12px 14px; border-radius:12px; font-size:14.5px;
+        display:none;
+      }
+      .feedback.show{ display:block; }
+      .feedback.hint{ background:rgba(242,169,59,.1); border:1px solid rgba(242,169,59,.45); color:#ffe3b3; }
+      .feedback.ok{ background:var(--green-bg); border:1px solid var(--green-line); color:#c9f5e0; }
+      .feedback.bad{ background:var(--red-bg); border:1px solid rgba(255,120,120,.5); color:#ffd9d9; }
+      .feedback.info{ background:rgba(38,84,140,.2); border:1px solid var(--line); color:#d7e4f5; }
+
+      /* ---------- HĐ1 matching ---------- */
+      .round-title{ font-size:16px; font-weight:700; margin:20px 0 4px; }
+      .round-title .round-tag{
+        display:inline-block; font-size:12px; font-weight:700; color:#241703;
+        background:var(--amber); border-radius:6px; padding:2px 8px; margin-right:8px;
+        vertical-align:2px;
+      }
+      .round-locked-note{ color:var(--faint); font-size:13.5px; margin:4px 0 0; }
+      .match-grid{ display:grid; grid-template-columns:1fr 1.4fr; gap:18px; margin-top:12px; }
+      .col-label{ font-size:12.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin:0 0 8px; }
+      .tray{ display:flex; flex-direction:column; gap:10px; min-height:60px; }
+      .chip{
+        min-height:48px; padding:11px 13px; border-radius:11px; cursor:grab;
+        background:#1b3a66; border:1.5px solid #35619c; color:var(--ink);
+        font-size:14.5px; font-weight:600; text-align:left; width:100%;
+        display:flex; align-items:center; gap:8px;
+        user-select:none; -webkit-user-select:none; touch-action:manipulation;
+      }
+      .chip::before{ content:""; flex:0 0 auto; width:8px; height:8px; border-radius:50%; background:var(--amber); }
+      .chip.selected{ border-color:var(--amber); background:#274a7d; box-shadow:0 0 0 3px rgba(242,169,59,.3); }
+      .chip.locked{ cursor:default; background:rgba(62,207,142,.16); border-color:var(--green-line); color:#d9f7e8; }
+      .chip.locked::before{ background:var(--green); }
+      .chip.dragging{ opacity:.45; }
+      @keyframes shake{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+      .chip.shake{ animation:shake .3s ease 2; }
+      .slots{ display:flex; flex-direction:column; gap:10px; }
+      .slot{
+        border:1.5px dashed #3d639b; border-radius:11px; padding:10px 12px;
+        background:rgba(8,18,34,.4); min-height:48px;
+        font:inherit; color:inherit; text-align:left; width:100%; cursor:pointer; display:block;
+      }
+      .slot .slot-target{ font-size:14.5px; color:#dce8f8; }
+      .slot .drop-hint{ display:block; font-size:12.5px; color:var(--faint); margin-top:5px; }
+      .slot.dragover{ border-color:var(--amber); background:rgba(242,169,59,.1); }
+      .slot.filled{ border-style:solid; border-color:var(--green-line); background:var(--green-bg); }
+      .slot .placed{
+        display:block; font-weight:700; font-size:14.5px; color:#a9ecc9; margin-bottom:4px;
+      }
+      .round-wrap.locked-round{ opacity:.5; pointer-events:none; }
+
+      /* ---------- HĐ2 ordering ---------- */
+      .order-list{ list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:10px; }
+      .order-item{
+        display:flex; align-items:stretch; gap:10px;
+        background:#1b3a66; border:1.5px solid #35619c; border-radius:11px;
+        padding:10px 12px;
+      }
+      .order-item.dragging{ opacity:.45; }
+      .order-item.dragover{ border-color:var(--amber); }
+      .order-pos{
+        flex:0 0 auto; width:30px; display:flex; align-items:center; justify-content:center;
+        font-weight:800; color:var(--amber); font-size:16px;
+      }
+      .order-text{ flex:1 1 auto; font-size:14.5px; display:flex; align-items:center; }
+      .order-move{ flex:0 0 auto; display:flex; flex-direction:column; gap:6px; justify-content:center; }
+      .move-btn{
+        width:40px; height:36px; border-radius:8px; border:1px solid var(--line);
+        background:#122c50; color:var(--ink); font-size:14px; cursor:pointer; line-height:1;
+      }
+      .move-btn:hover{ background:#1a3a68; }
+      .move-btn:disabled{ opacity:.35; cursor:not-allowed; }
+      .grip{ flex:0 0 auto; display:flex; align-items:center; color:var(--faint); cursor:grab; padding:0 2px; font-size:17px; letter-spacing:1px; }
+
+      /* ---------- HĐ3 decisions ---------- */
+      .decision{
+        margin-top:18px; border:1px solid var(--line-soft); border-radius:14px;
+        padding:16px 14px; background:rgba(8,18,34,.35);
+      }
+      .decision.locked-dec{ opacity:.5; }
+      .decision.locked-dec .dec-body{ pointer-events:none; }
+      .dec-title{ font-size:15.5px; font-weight:700; margin:0 0 6px; }
+      .dec-title .dec-tag{
+        display:inline-block; font-size:12px; font-weight:700; color:#241703;
+        background:var(--amber); border-radius:6px; padding:2px 8px; margin-right:8px; vertical-align:2px;
+      }
+      .dec-q{ font-size:14.5px; margin:0 0 12px; color:#e3edfa; }
+      .options{ display:flex; flex-direction:column; gap:9px; }
+      .option{
+        min-height:48px; width:100%; text-align:left; cursor:pointer;
+        padding:11px 13px; border-radius:11px; font-size:14.5px; line-height:1.5;
+        background:#1b3a66; border:1.5px solid #35619c; color:var(--ink);
+        display:flex; gap:10px; align-items:flex-start;
+      }
+      .option .opt-letter{
+        flex:0 0 auto; width:26px; height:26px; border-radius:50%;
+        border:1.5px solid var(--amber); color:var(--amber-soft);
+        display:flex; align-items:center; justify-content:center;
+        font-weight:700; font-size:13.5px; margin-top:1px;
+      }
+      .option.selected{ border-color:var(--amber); background:#274a7d; box-shadow:0 0 0 3px rgba(242,169,59,.25); }
+      .option.correct{ border-color:var(--green-line); background:var(--green-bg); }
+      .option:disabled{ cursor:default; opacity:.85; }
+      .explain-label{ display:block; font-size:13.5px; font-weight:600; color:var(--muted); margin:14px 0 6px; }
+      textarea.explain{
+        width:100%; min-height:64px; resize:vertical; border-radius:10px;
+        border:1px solid var(--line); background:rgba(8,18,34,.6); color:var(--ink);
+        font-family:inherit; font-size:14.5px; padding:10px 12px;
+      }
+      textarea.explain:focus{ outline:2px solid rgba(242,169,59,.55); outline-offset:1px; }
+      .attempts{ font-size:13px; color:var(--faint); margin-top:8px; display:none; }
+      .attempts.show{ display:block; }
+
+      @media (max-width:640px){
+        .wrap{ padding:14px 12px 44px; }
+        section.activity{ padding:16px 13px 18px; }
+        .match-grid{ grid-template-columns:1fr; gap:14px; }
+        .tray{ flex-direction:row; flex-wrap:wrap; }
+        .tray .chip{ flex:1 1 46%; }
+        h2{ font-size:17.5px; }
+      }
+      @media (prefers-reduced-motion: reduce){
+        .chip.shake{ animation:none; }
+        .btn{ transition:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <svg class="scene" viewBox="0 0 720 210" role="img" aria-label="Minh họa bình cất kéo hơi nước và ba chai HCN, ethanol, methanol trong phòng thí nghiệm">
+          <!-- shelf bottles -->
+          <g stroke-linecap="round" stroke-linejoin="round">
+            <rect x="470" y="30" width="230" height="6" rx="3" fill="#2b4a75"/>
+            <!-- bottle HCN -->
+            <g>
+              <rect x="492" y="62" width="34" height="52" rx="5" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="502" y="48" width="14" height="16" rx="3" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="496" y="76" width="26" height="24" rx="3" fill="#f2a93b"/>
+              <text x="509" y="92" text-anchor="middle" font-family="inherit" font-size="10" font-weight="700" fill="#241703">HCN</text>
+            </g>
+            <!-- bottle ethanol -->
+            <g>
+              <rect x="548" y="56" width="38" height="58" rx="5" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="559" y="42" width="16" height="16" rx="3" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="550" y="72" width="34" height="30" rx="3" fill="#e8eef7"/>
+              <text x="567" y="85" text-anchor="middle" font-family="inherit" font-size="6.5" font-weight="700" fill="#14304f">ETHANOL</text>
+              <text x="567" y="96" text-anchor="middle" font-family="inherit" font-size="7" fill="#14304f">C₂H₅OH</text>
+            </g>
+            <!-- bottle methanol -->
+            <g>
+              <rect x="608" y="62" width="34" height="52" rx="5" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="618" y="48" width="14" height="16" rx="3" fill="#14304f" stroke="#4a7396" stroke-width="2"/>
+              <rect x="607" y="76" width="36" height="24" rx="3" fill="#ff8a8a"/>
+              <text x="625" y="86" text-anchor="middle" font-family="inherit" font-size="6" font-weight="700" fill="#4a0d0d">METHANOL</text>
+              <text x="625" y="96" text-anchor="middle" font-family="inherit" font-size="7" fill="#4a0d0d">CH₃OH</text>
+            </g>
+            <!-- bench -->
+            <rect x="20" y="168" width="680" height="8" rx="4" fill="#2b4a75"/>
+            <!-- burner -->
+            <path d="M118 168 L132 138 L158 138 L170 168 Z" fill="#1d3a5f" stroke="#4a7396" stroke-width="2"/>
+            <path d="M144 128 q6 -12 0 -22 q10 8 6 18 q8 -4 6 -14 q10 12 4 24 q-4 8 -12 8 q-10 0 -12 -8 q-2 -8 8 -6Z" fill="#f2a93b" opacity=".9"/>
+            <!-- round flask -->
+            <circle cx="145" cy="86" r="42" fill="#16334f" stroke="#6f9cc4" stroke-width="2.5"/>
+            <path d="M118 108 a42 42 0 0 0 54 0 Z" fill="#2f6db3" opacity=".75"/>
+            <rect x="136" y="26" width="18" height="24" rx="3" fill="#16334f" stroke="#6f9cc4" stroke-width="2.5"/>
+            <!-- vapor tube to condenser -->
+            <path d="M154 34 C 210 20, 250 26, 292 44" fill="none" stroke="#6f9cc4" stroke-width="7" stroke-linecap="round"/>
+            <path d="M154 34 C 210 20, 250 26, 292 44" fill="none" stroke="#bcd7f2" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+            <!-- condenser (Liebig, slanted) -->
+            <g transform="rotate(24 350 84)">
+              <rect x="292" y="70" width="118" height="26" rx="12" fill="#16334f" stroke="#6f9cc4" stroke-width="2.5"/>
+              <rect x="300" y="79" width="102" height="8" rx="4" fill="#7fc4e8" opacity=".8"/>
+              <rect x="330" y="58" width="8" height="14" rx="3" fill="#16334f" stroke="#6f9cc4" stroke-width="2"/>
+              <rect x="372" y="94" width="8" height="14" rx="3" fill="#16334f" stroke="#6f9cc4" stroke-width="2"/>
+            </g>
+            <!-- receiving flask -->
+            <path d="M428 108 L442 128 L442 158 a10 10 0 0 1 -10 10 L408 168 a10 10 0 0 1 -10 -10 L398 128 L412 108 Z" fill="#16334f" stroke="#6f9cc4" stroke-width="2.5"/>
+            <path d="M400 146 L440 146 L440 158 a10 10 0 0 1 -10 10 L410 168 a10 10 0 0 1 -10 -10 Z" fill="#2f6db3" opacity=".75"/>
+            <path d="M414 96 q4 10 -2 16" fill="none" stroke="#7fc4e8" stroke-width="3" stroke-linecap="round"/>
+            <!-- steam wisps -->
+            <path d="M120 20 q6 -8 0 -16" fill="none" stroke="#cfe2f5" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            <path d="M168 16 q6 -8 0 -15" fill="none" stroke="#cfe2f5" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+            <path d="M255 12 q6 -7 0 -13" fill="none" stroke="#cfe2f5" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+          </g>
+        </svg>
+        <h1>Bài 5 — Các chất độc hữu cơ phân lập bằng phương pháp cất kéo hơi nước: <span class="amber">Hoạt động tương tác (HĐ1–HĐ3)</span></h1>
+        <p class="tagline">“Hành trình của một hơi độc — từ bình cất đến giường bệnh.”</p>
+      </header>
+
+      <!-- ================= HĐ1 ================= -->
+      <section class="activity" id="act1">
+        <div class="act-head">
+          <div class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f2a93b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 21h14"/><path d="M12 6 L5 6 M12 6 L19 6"/><path d="M5 6 l-2.2 5.4 a3.4 3.4 0 0 0 4.4 0 Z"/><path d="M19 6 l-2.2 5.4 a3.4 3.4 0 0 0 4.4 0 Z"/><path d="M9 21h6"/><path d="M12 15v6"/></svg>
+          </div>
+          <div>
+            <h2>HĐ1 — Nối chất độc với liều độc và dấu hiệu đặc trưng</h2>
+            <p class="act-sub">Kéo–thả trên máy tính, chạm–chạm trên điện thoại · Khoảng 10 phút</p>
+          </div>
+        </div>
+        <div class="body">
+          <div class="debai">
+            <span class="debai-label">Đề bài</span>
+            <p>Nối mỗi thẻ ở Cột A với đúng một ngăn ở Cột B. Làm đúng cả 8 thẻ thì hoàn thành hoạt động.</p>
+          </div>
+
+          <div class="round-wrap" id="roundA-wrap">
+            <h3 class="round-title"><span class="round-tag">Vòng A</span>Nối chất độc với liều độc</h3>
+            <div class="match-grid">
+              <div>
+                <p class="col-label">Cột A — Chất độc</p>
+                <div class="tray" id="trayA"></div>
+              </div>
+              <div>
+                <p class="col-label">Cột B — Liều độc</p>
+                <div class="slots" id="slotsA"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="round-wrap locked-round" id="roundB-wrap">
+            <h3 class="round-title"><span class="round-tag">Vòng B</span>Nối chất độc với dấu hiệu đặc trưng</h3>
+            <p class="round-locked-note" id="roundB-note">Vòng B mở sau khi bạn nối đúng cả 4 thẻ của Vòng A.</p>
+            <div class="match-grid">
+              <div>
+                <p class="col-label">Cột A — Chất độc / thể ngộ độc</p>
+                <div class="tray" id="trayB"></div>
+              </div>
+              <div>
+                <p class="col-label">Cột B — Dấu hiệu đặc trưng</p>
+                <div class="slots" id="slotsB"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feedback hint" id="hd1-hint" role="status"></div>
+          <div class="feedback ok" id="hd1-done" role="status"></div>
+          <div class="act-tools">
+            <span class="score-chip" id="hd1-score">Đã nối đúng: 0/8</span>
+            <button class="btn ghost" id="hd1-reset" type="button">Làm lại HĐ1</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HĐ2 ================= -->
+      <section class="activity locked" id="act2">
+        <div class="act-head">
+          <div class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f2a93b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.8"/><path d="M9.5 2.8h5"/><path d="M12 2.8v2.7"/></svg>
+          </div>
+          <div>
+            <h2>HĐ2 — Sắp xếp trình tự cấp cứu ngộ độc cyanid qua đường hô hấp</h2>
+            <p class="act-sub">Kéo–thả hoặc bấm nút lên/xuống để sắp xếp · Khoảng 8 phút</p>
+          </div>
+        </div>
+        <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ1 (nối đúng 8/8 thẻ).</p>
+        <div class="body">
+          <div class="debai">
+            <span class="debai-label">Đề bài</span>
+            <p>Sắp xếp 5 bước dưới đây theo đúng trình tự xử trí một nạn nhân hít phải hơi HCN, từ bước đầu tiên đến bước cuối cùng.</p>
+          </div>
+          <ol class="order-list" id="orderList"></ol>
+          <div class="feedback info" id="hd2-feedback" role="status"></div>
+          <div class="feedback ok" id="hd2-note" role="status"></div>
+          <div class="act-tools">
+            <button class="btn primary" id="hd2-check" type="button">Kiểm tra thứ tự</button>
+            <button class="btn" id="hd2-download" type="button" style="display:none">Tải sơ đồ trình tự (SVG)</button>
+            <button class="btn ghost" id="hd2-reset" type="button">Làm lại HĐ2</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HĐ3 ================= -->
+      <section class="activity locked" id="act3">
+        <div class="act-head">
+          <div class="act-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f2a93b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4h4v6h-4v8H9v-8H5V7h4z"/></svg>
+          </div>
+          <div>
+            <h2>HĐ3 — Ca trực cấp cứu</h2>
+            <p class="act-sub">3 quyết định, mỗi quyết định chọn một phương án và viết 1–2 câu giải thích · Khoảng 12 phút</p>
+          </div>
+        </div>
+        <p class="lock-note">Hoạt động này mở sau khi bạn hoàn thành HĐ2 (sắp xếp đúng 5/5).</p>
+        <div class="body">
+          <div class="debai">
+            <span class="debai-label">Đề bài</span>
+            <p>Bạn là dược sĩ trực cấp cứu. Đọc 3 tình huống dưới đây và chọn đúng một phương án cho mỗi quyết định, kèm 1–2 câu giải thích căn cứ theo bài giảng.</p>
+          </div>
+          <div class="scenario">
+            <strong>Tình huống chung:</strong> 23 giờ, bạn là dược sĩ trực cấp cứu. Phòng cấp cứu đưa vào cùng lúc 3 trường hợp: một người uống rượu trắng lẫn methanol, đang nhìn mờ dần; một công nhân hít phải hơi độc trong đám cháy nhà có nhiều đồ plastic; một mẫu máu nghi nhiễm cyanid vừa gửi xuống phòng xét nghiệm. Bạn có 3 quyết định phải đưa ra. <em>(Tình huống giả định, không phải ca bệnh thật.)</em>
+          </div>
+          <div id="decisions"></div>
+          <div class="feedback ok" id="hd3-done" role="status"></div>
+          <div class="act-tools">
+            <span class="score-chip" id="hd3-score">Quyết định đúng: 0/3</span>
+            <button class="btn ghost" id="hd3-reset" type="button">Làm lại HĐ3</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      "use strict";
+      function shuffle(arr){
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--){
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function el(id){ return document.getElementById(id); }
+
+      /* ================= HĐ1 ================= */
+      var HD1_ROUNDS = {
+        A: {
+          trayId: "trayA", slotsId: "slotsA",
+          hint: "Nhớ lại bảng liều độc ở mục 5.1.4, 5.2.5, 5.3.5: HCN tính bằng ppm trong không khí, muối cyanid tính bằng mg, ethanol tính theo kg thể trọng, methanol là thể tích cố định 75 ml.",
+          pairs: [
+            { chip: "Hơi HCN (qua đường hô hấp)", slot: "Ngộ độc cấp ở nồng độ 50 ppm" },
+            { chip: "Muối cyanid uống (KCN, NaCN)", slot: "Liều gây tử vong 150–200 mg đối với người lớn" },
+            { chip: "Ethanol (người lớn)", slot: "Liều có thể gây chết 6–10 ml/kg thể trọng (cồn tuyệt đối)" },
+            { chip: "Methanol (người lớn)", slot: "Liều tử vong trung bình 75 ml đối với người lớn" }
+          ]
+        },
+        B: {
+          trayId: "trayB", slotsId: "slotsB",
+          hint: "Cặp dễ nhầm nhất: “nhìn mờ, nhìn đôi” thuộc về methanol, không thuộc về ethanol; “chết sau 30 phút” là ngộ độc bán cấp, còn ngộ độc cấp chết sau 1–2 phút.",
+          pairs: [
+            { chip: "HCN — ngộ độc cấp", slot: "Triệu chứng xuất hiện rất nhanh, chết sau 1–2 phút" },
+            { chip: "HCN — ngộ độc bán cấp", slot: "Chết sau 30 phút" },
+            { chip: "Methanol", slot: "Nhìn mờ, nhìn đôi, có thể dẫn đến mù hẳn" },
+            { chip: "Ethanol — ngộ độc mạn", slot: "Viêm gan, xơ gan, viêm tụy mạn, viêm đa dây thần kinh" }
+          ]
+        }
+      };
+      var hd1State = { score: 0, selected: null, roundDone: { A: 0, B: 0 }, finished: false };
+
+      function buildRound(key){
+        var cfg = HD1_ROUNDS[key];
+        var tray = el(cfg.trayId), slots = el(cfg.slotsId);
+        tray.innerHTML = ""; slots.innerHTML = "";
+        shuffle(cfg.pairs.map(function(p, i){ return i; })).forEach(function(idx){
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = cfg.pairs[idx].chip;
+          b.dataset.round = key;
+          b.dataset.answer = idx;
+          b.draggable = true;
+          b.addEventListener("click", function(){ selectChip(b); });
+          b.addEventListener("dragstart", function(ev){
+            ev.dataTransfer.setData("text/plain", key + ":" + idx);
+            ev.dataTransfer.effectAllowed = "move";
+            b.classList.add("dragging");
+          });
+          b.addEventListener("dragend", function(){ b.classList.remove("dragging"); });
+          tray.appendChild(b);
+        });
+        shuffle(cfg.pairs.map(function(p, i){ return i; })).forEach(function(idx){
+          var s = document.createElement("button");
+          s.type = "button";
+          s.className = "slot";
+          s.dataset.round = key;
+          s.dataset.answer = idx;
+          var t = document.createElement("span");
+          t.className = "slot-target";
+          t.textContent = cfg.pairs[idx].slot;
+          var h = document.createElement("span");
+          h.className = "drop-hint";
+          h.textContent = "Chạm vào thẻ đã chọn, hoặc kéo–thả thẻ vào đây";
+          s.appendChild(t); s.appendChild(h);
+          s.addEventListener("click", function(){
+            if (hd1State.selected && hd1State.selected.dataset.round === key){
+              attemptMatch(hd1State.selected, s);
+            }
+          });
+          s.addEventListener("dragover", function(ev){ ev.preventDefault(); s.classList.add("dragover"); });
+          s.addEventListener("dragleave", function(){ s.classList.remove("dragover"); });
+          s.addEventListener("drop", function(ev){
+            ev.preventDefault(); s.classList.remove("dragover");
+            var data = ev.dataTransfer.getData("text/plain").split(":");
+            if (data[0] !== key) return;
+            var chipEl = document.querySelector('.chip[data-round="' + key + '"][data-answer="' + data[1] + '"]');
+            if (chipEl) attemptMatch(chipEl, s);
+          });
+          slots.appendChild(s);
+        });
+      }
+
+      function selectChip(chip){
+        if (chip.classList.contains("locked")) return;
+        if (chip.dataset.round === "B" && hd1State.roundDone.A < 4) return;
+        if (hd1State.selected === chip){
+          chip.classList.remove("selected"); hd1State.selected = null; return;
+        }
+        if (hd1State.selected) hd1State.selected.classList.remove("selected");
+        hd1State.selected = chip;
+        chip.classList.add("selected");
+      }
+
+      function attemptMatch(chip, slot){
+        var key = chip.dataset.round;
+        if (slot.classList.contains("filled")) return;
+        if (chip.dataset.answer === slot.dataset.answer){
+          chip.classList.remove("selected");
+          chip.classList.add("locked");
+          chip.draggable = false;
+          hd1State.selected = null;
+          var placed = document.createElement("span");
+          placed.className = "placed";
+          placed.textContent = "✓ " + chip.textContent;
+          slot.insertBefore(placed, slot.firstChild);
+          var hint = slot.querySelector(".drop-hint");
+          if (hint) hint.remove();
+          slot.classList.add("filled");
+          chip.remove();
+          hd1State.score++;
+          hd1State.roundDone[key]++;
+          el("hd1-hint").classList.remove("show");
+          el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
+          if (key === "A" && hd1State.roundDone.A === 4){
+            el("roundB-wrap").classList.remove("locked-round");
+            var note = el("roundB-note");
+            if (note) note.remove();
+          }
+          if (hd1State.score === 8 && !hd1State.finished){
+            hd1State.finished = true;
+            var done = el("hd1-done");
+            done.textContent = "Bạn đã nối đúng cả 8 thẻ. Nhớ cặp dễ nhầm: liều ethanol tính theo kg thể trọng, liều methanol là 75 ml; nhìn mờ, nhìn đôi là methanol.";
+            done.classList.add("show");
+            el("act2").classList.remove("locked");
+          }
+        } else {
+          chip.classList.add("shake");
+          setTimeout(function(){ chip.classList.remove("shake"); }, 650);
+          var hintBox = el("hd1-hint");
+          hintBox.textContent = "Chưa đúng. " + HD1_ROUNDS[key].hint;
+          hintBox.classList.add("show");
+        }
+      }
+
+      function resetHD1(){
+        hd1State = { score: 0, selected: null, roundDone: { A: 0, B: 0 }, finished: false };
+        buildRound("A"); buildRound("B");
+        el("roundB-wrap").classList.add("locked-round");
+        if (!el("roundB-note")){
+          var p = document.createElement("p");
+          p.className = "round-locked-note"; p.id = "roundB-note";
+          p.textContent = "Vòng B mở sau khi bạn nối đúng cả 4 thẻ của Vòng A.";
+          var wrap = el("roundB-wrap");
+          wrap.insertBefore(p, wrap.children[1]);
+        }
+        el("hd1-score").textContent = "Đã nối đúng: 0/8";
+        el("hd1-hint").classList.remove("show");
+        el("hd1-done").classList.remove("show");
+      }
+      buildRound("A"); buildRound("B");
+      el("hd1-reset").addEventListener("click", resetHD1);
+
+      /* ================= HĐ2 ================= */
+      var HD2_CARDS = {
+        a: "Dùng bộ KIT antidote của cyanid (amyl nitrit → natri nitrit → natri thiosulfat).",
+        b: "Đưa nạn nhân ra khỏi môi trường nhiễm độc.",
+        c: "Điều trị các triệu chứng nếu có (hôn mê, hạ huyết áp, co giật).",
+        d: "Tiêm thuốc trợ tim (cafein, camphor, niketamid).",
+        e: "Làm hô hấp nhân tạo, cho thở oxygen 100% hay hỗn hợp carbogen."
+      };
+      var HD2_CORRECT = ["b", "e", "d", "a", "c"];
+      var hd2Done = false;
+
+      function buildOrder(){
+        var list = el("orderList");
+        list.innerHTML = "";
+        var order = shuffle(Object.keys(HD2_CARDS));
+        if (order.join() === HD2_CORRECT.join()) order.reverse();
+        order.forEach(function(code){
+          var li = document.createElement("li");
+          li.className = "order-item";
+          li.dataset.code = code;
+          li.draggable = true;
+          var pos = document.createElement("span");
+          pos.className = "order-pos";
+          var grip = document.createElement("span");
+          grip.className = "grip"; grip.textContent = "⠿"; grip.setAttribute("aria-hidden", "true");
+          var txt = document.createElement("span");
+          txt.className = "order-text"; txt.textContent = HD2_CARDS[code];
+          var mv = document.createElement("span");
+          mv.className = "order-move";
+          var up = document.createElement("button");
+          up.type = "button"; up.className = "move-btn"; up.textContent = "▲";
+          up.setAttribute("aria-label", "Đưa bước này lên trên");
+          var dn = document.createElement("button");
+          dn.type = "button"; dn.className = "move-btn"; dn.textContent = "▼";
+          dn.setAttribute("aria-label", "Đưa bước này xuống dưới");
+          up.addEventListener("click", function(){ moveItem(li, -1); });
+          dn.addEventListener("click", function(){ moveItem(li, 1); });
+          mv.appendChild(up); mv.appendChild(dn);
+          li.appendChild(pos); li.appendChild(grip); li.appendChild(txt); li.appendChild(mv);
+          li.addEventListener("dragstart", function(ev){
+            ev.dataTransfer.setData("text/plain", code);
+            ev.dataTransfer.effectAllowed = "move";
+            li.classList.add("dragging");
+          });
+          li.addEventListener("dragend", function(){ li.classList.remove("dragging"); refreshOrderUI(); });
+          li.addEventListener("dragover", function(ev){
+            ev.preventDefault();
+            var dragging = list.querySelector(".dragging");
+            if (!dragging || dragging === li) return;
+            var rect = li.getBoundingClientRect();
+            var after = (ev.clientY - rect.top) > rect.height / 2;
+            list.insertBefore(dragging, after ? li.nextSibling : li);
+            refreshOrderUI();
+          });
+          list.appendChild(li);
+        });
+        refreshOrderUI();
+      }
+      function refreshOrderUI(){
+        var items = el("orderList").children;
+        for (var i = 0; i < items.length; i++){
+          items[i].querySelector(".order-pos").textContent = (i + 1) + ".";
+          var btns = items[i].querySelectorAll(".move-btn");
+          btns[0].disabled = (i === 0);
+          btns[1].disabled = (i === items.length - 1);
+        }
+      }
+      function moveItem(li, dir){
+        var list = el("orderList");
+        if (dir < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
+        if (dir > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
+        refreshOrderUI();
+      }
+      function buildSequenceSVG(){
+        var steps = HD2_CORRECT.map(function(c){ return HD2_CARDS[c]; });
+        function esc(s){ return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+        function wrapText(text, max){
+          var words = text.split(" "), lines = [], cur = "";
+          words.forEach(function(w){
+            if ((cur + " " + w).trim().length > max){ lines.push(cur.trim()); cur = w; }
+            else cur += " " + w;
+          });
+          if (cur.trim()) lines.push(cur.trim());
+          return lines;
+        }
+        var W = 640, boxH = 64, gap = 26, top = 64;
+        var H = top + steps.length * boxH + (steps.length - 1) * gap + 24;
+        var out = '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">';
+        out += '<rect width="' + W + '" height="' + H + '" fill="#0c1c33"/>';
+        out += '<text x="32" y="38" font-family="sans-serif" font-size="19" font-weight="bold" fill="#f2a93b">Trình tự cấp cứu ngộ độc cyanid qua đường hô hấp — Bài 5 Độc chất</text>';
+        steps.forEach(function(s, i){
+          var y = top + i * (boxH + gap);
+          out += '<rect x="32" y="' + y + '" width="' + (W - 64) + '" height="' + boxH + '" rx="10" fill="#142c4c" stroke="#2b4a75" stroke-width="1.5"/>';
+          out += '<circle cx="62" cy="' + (y + boxH / 2) + '" r="15" fill="#f2a93b"/>';
+          out += '<text x="62" y="' + (y + boxH / 2 + 6) + '" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#241703">' + (i + 1) + '</text>';
+          var lines = wrapText(s, 62);
+          lines.forEach(function(ln, li){
+            out += '<text x="92" y="' + (y + boxH / 2 - (lines.length - 1) * 10 + li * 20 + 5) + '" font-family="sans-serif" font-size="14.5" fill="#eef3fa">' + esc(ln) + '</text>';
+          });
+          if (i < steps.length - 1){
+            var ay = y + boxH;
+            out += '<path d="M320 ' + ay + ' L320 ' + (ay + gap - 4) + '" stroke="#f2a93b" stroke-width="2.5"/>';
+            out += '<path d="M313 ' + (ay + gap - 11) + ' L320 ' + (ay + gap - 2) + ' L327 ' + (ay + gap - 11) + '" fill="none" stroke="#f2a93b" stroke-width="2.5"/>';
+          }
+        });
+        out += "</svg>";
+        return out;
+      }
+      el("hd2-check").addEventListener("click", function(){
+        var items = el("orderList").children;
+        var correct = 0;
+        for (var i = 0; i < items.length; i++){
+          if (items[i].dataset.code === HD2_CORRECT[i]) correct++;
+        }
+        var fb = el("hd2-feedback");
+        if (correct === 5){
+          fb.className = "feedback ok show";
+          fb.textContent = "Đúng cả 5 bước. Trình tự cấp cứu đã hoàn chỉnh — bạn có thể tải sơ đồ trình tự về để ôn tập.";
+          var note = el("hd2-note");
+          note.textContent = "Lưu ý: tiêm ouabain thẳng vào tim áp dụng khi có trụy tim mạch, không phải bước mặc định cho mọi nạn nhân (mục 5.1.7.1).";
+          note.classList.add("show");
+          el("hd2-download").style.display = "";
+          if (!hd2Done){ hd2Done = true; el("act3").classList.remove("locked"); }
+        } else {
+          fb.className = "feedback info show";
+          fb.textContent = "Bạn có " + correct + "/5 thẻ đúng vị trí. Hãy sắp xếp lại rồi kiểm tra lần nữa.";
+          el("hd2-note").classList.remove("show");
+        }
+      });
+      el("hd2-download").addEventListener("click", function(){
+        var blob = new Blob([buildSequenceSVG()], { type: "image/svg+xml" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "so-do-trinh-tu-cap-cuu-cyanid-bai-5.svg";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+      });
+      el("hd2-reset").addEventListener("click", function(){
+        buildOrder();
+        el("hd2-feedback").classList.remove("show");
+        el("hd2-note").classList.remove("show");
+        el("hd2-download").style.display = "none";
+      });
+      buildOrder();
+
+      /* ================= HĐ3 ================= */
+      var HD3 = [
+        {
+          title: "Quyết định 1 — Ngăn chuyển hóa methanol",
+          q: "Người bệnh uống rượu trắng lẫn methanol, nhìn mờ, nhìn đôi, nôn, huyết áp hạ. Bạn chọn thuốc nào để ngăn methanol biến thành aldehyd formic và acid formic, và bạn có gây nôn bằng Ipecca không?",
+          options: [
+            "Dùng ethanol hay 4-methyl pyrazol để cạnh tranh enzym ADH; rửa dạ dày bằng NaHCO3 (không quá 2 giờ sau khi ngộ độc); không gây nôn bằng Ipecca.",
+            "Gây nôn bằng Ipecca rồi truyền dung dịch glucose ưu trương chống hạ đường huyết.",
+            "Cho uống than hoạt, gây nôn, rửa dạ dày càng sớm càng tốt rồi chờ bệnh nhân tự hồi phục.",
+            "Thẩm phân máu ngay, không rửa dạ dày, không dùng thuốc ngăn chuyển hóa."
+          ],
+          correct: 0,
+          feedback: "Đáp án A đúng: ngăn chặn sự chuyển hóa của methanol bằng ethanol hay 4-methyl pyrazol (cạnh tranh enzym ADH); rửa dạ dày bằng NaHCO3 không quá 2 giờ sau khi ngộ độc qua đường tiêu hóa; điều trị nhiễm acid chuyển hóa bằng NaHCO3; tăng thải trừ bằng acid folic (tiêm IV 1 mg/kg) hay thẩm phân máu. Chống chỉ định gây nôn bằng Ipecca. Phương án B sai vì gây nôn bằng Ipecca là chống chỉ định; C dùng cách xử trí ngộ độc cyanid qua đường tiêu hóa; D bỏ qua thuốc ngăn chuyển hóa (mục 5.3.8)."
+        },
+        {
+          title: "Quyết định 2 — Cấp cứu ngộ độc HCN qua đường hô hấp",
+          q: "Công nhân hít hơi độc trong đám cháy nhà có nhiều đồ plastic đang cháy, nhức đầu, chóng mặt, khó thở, nhịp tim nhanh. Bạn xử trí bước đầu ra sao và tính thời gian tiêm hết 10 ml dung dịch natri nitrit 3% với tốc độ 2,5 ml/phút như thế nào?",
+          options: [
+            "Đưa nạn nhân ra khỏi môi trường nhiễm độc, cho thở oxygen 100% hay hỗn hợp carbogen; tiêm natri nitrit 3% (300 mg/10 ml) với tốc độ 2,5 ml/phút — hết 10 ml trong 4 phút.",
+            "Rửa dạ dày càng sớm càng tốt rồi cho uống than hoạt và tẩy xổ nhẹ.",
+            "Cởi bỏ quần áo, rửa da bằng nước và xà bông rồi tiêm ouabain thẳng vào tim ngay.",
+            "Đưa nạn nhân ra khỏi môi trường nhiễm độc, tiêm ouabain thẳng vào tim ngay, không cho thở oxygen."
+          ],
+          correct: 0,
+          feedback: "Đáp án A đúng: đưa nạn nhân ra khỏi môi trường nhiễm độc, làm hô hấp nhân tạo, cho thở oxygen 100% hay hỗn hợp carbogen; natri nitrit 3% (300 mg/10 ml) tiêm với tốc độ 2,5 ml/phút thì hết 10 ml trong 4 phút (10 chia cho 2,5); tiếp theo là natri thiosulfat 50 ml dung dịch 25% (12,5 g). Phương án B là xử trí đường tiêu hóa; C và D tiêm ouabain thẳng vào tim ngay — biện pháp này áp dụng khi có trụy tim mạch (mục 5.1.7)."
+        },
+        {
+          title: "Quyết định 3 — Chọn phương pháp định lượng cyanid",
+          q: "Mẫu máu toàn phần nghi nhiễm cyanid vừa gửi xuống phòng xét nghiệm. Bạn chọn phương pháp định lượng nào, với thuốc thử và bước sóng nào?",
+          options: [
+            "Xử lý máu toàn phần bằng kỹ thuật vi khuếch tán, thêm pyridin, acid barbituric và cloramin T tạo phức màu đỏ, đo độ hấp thu ở 580 nm.",
+            "Phương pháp Nicloux: oxy hóa rượu bằng dung dịch K2Cr2O7/H2SO4 đặc, dung dịch chuyển từ màu vàng sang màu xanh.",
+            "Cất mẫu thử rồi định lượng bằng cồn kế để suy ra hàm lượng trong mẫu thử.",
+            "Oxy hóa mẫu bằng KMnO4/H2SO4 rồi phát hiện formaldehyd bằng thuốc thử Schiff cho màu tím sẫm."
+          ],
+          correct: 0,
+          feedback: "Đáp án A đúng: máu toàn phần chứa cyanid được xử lý bằng kỹ thuật vi khuếch tán, thêm pyridin, acid barbituric và cloramin T tạo phức màu đỏ, đo độ hấp thu ở 580 nm. Phương án B là phương pháp Nicloux định lượng ethanol trong máu; C là cách định lượng ethanol bằng cồn kế; D là bước định tính methanol (mục 5.1.8, 5.2.9, 5.3.9)."
+        }
+      ];
+      var hd3State = { done: 0, finished: false };
+      var letters = ["A", "B", "C", "D"];
+
+      function buildDecisions(){
+        var host = el("decisions");
+        host.innerHTML = "";
+        HD3.forEach(function(dec, di){
+          var box = document.createElement("div");
+          box.className = "decision" + (di > 0 ? " locked-dec" : "");
+          box.id = "dec-" + di;
+          var body = document.createElement("div");
+          body.className = "dec-body";
+          var h = document.createElement("p");
+          h.className = "dec-title";
+          h.innerHTML = '<span class="dec-tag">Quyết định ' + (di + 1) + '</span>' + dec.title.replace(/^Quyết định \d+ — /, "");
+          var q = document.createElement("p");
+          q.className = "dec-q"; q.textContent = dec.q;
+          body.appendChild(h); body.appendChild(q);
+          var opts = document.createElement("div");
+          opts.className = "options";
+          var selected = { value: -1 };
+          dec.options.forEach(function(text, oi){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "option";
+            var lt = document.createElement("span");
+            lt.className = "opt-letter"; lt.textContent = letters[oi];
+            var tx = document.createElement("span");
+            tx.textContent = text;
+            b.appendChild(lt); b.appendChild(tx);
+            b.addEventListener("click", function(){
+              if (box.dataset.done === "1") return;
+              selected.value = oi;
+              opts.querySelectorAll(".option").forEach(function(o){ o.classList.remove("selected"); });
+              b.classList.add("selected");
+              checkBtn.disabled = false;
+            });
+            opts.appendChild(b);
+          });
+          body.appendChild(opts);
+          var lab = document.createElement("label");
+          lab.className = "explain-label";
+          lab.textContent = "Giải thích ngắn (1–2 câu, căn cứ theo bài giảng) — giảng viên chấm tay:";
+          var ta = document.createElement("textarea");
+          ta.className = "explain";
+          ta.rows = 3;
+          ta.placeholder = "Viết giải thích của bạn tại đây…";
+          lab.appendChild(ta);
+          body.appendChild(lab);
+          var tools = document.createElement("div");
+          tools.className = "act-tools";
+          var checkBtn = document.createElement("button");
+          checkBtn.type = "button"; checkBtn.className = "btn primary";
+          checkBtn.textContent = "Kiểm tra quyết định";
+          checkBtn.disabled = true;
+          tools.appendChild(checkBtn);
+          body.appendChild(tools);
+          var fb = document.createElement("div");
+          fb.className = "feedback"; fb.setAttribute("role", "status");
+          body.appendChild(fb);
+          var att = document.createElement("p");
+          att.className = "attempts";
+          body.appendChild(att);
+          var attempts = 0;
+          checkBtn.addEventListener("click", function(){
+            if (selected.value < 0) return;
+            attempts++;
+            att.textContent = "Số lần thử quyết định này: " + attempts;
+            att.classList.add("show");
+            fb.textContent = dec.feedback;
+            if (selected.value === dec.correct){
+              fb.className = "feedback ok show";
+              box.dataset.done = "1";
+              opts.querySelectorAll(".option").forEach(function(o, oi){
+                o.disabled = true;
+                if (oi === dec.correct) o.classList.add("correct");
+              });
+              checkBtn.disabled = true;
+              hd3State.done++;
+              el("hd3-score").textContent = "Quyết định đúng: " + hd3State.done + "/3";
+              var next = el("dec-" + (di + 1));
+              if (next) next.classList.remove("locked-dec");
+              if (hd3State.done === 3 && !hd3State.finished){
+                hd3State.finished = true;
+                var doneBox = el("hd3-done");
+                doneBox.textContent = "Bạn đã hoàn thành ca trực. Nhớ ba cặp dễ nhầm: gây nôn bằng Ipecca là chống chỉ định trong ngộ độc methanol; ouabain tiêm thẳng vào tim áp dụng khi có trụy tim mạch; định lượng cyanid đo ở 580 nm, định lượng ethanol dùng phương pháp Nicloux.";
+                doneBox.classList.add("show");
+              }
+            } else {
+              fb.className = "feedback bad show";
+            }
+          });
+          box.appendChild(body);
+          host.appendChild(box);
+        });
+      }
+      function resetHD3(){
+        hd3State = { done: 0, finished: false };
+        buildDecisions();
+        el("hd3-score").textContent = "Quyết định đúng: 0/3";
+        el("hd3-done").classList.remove("show");
+      }
+      buildDecisions();
+      el("hd3-reset").addEventListener("click", resetHD3);
+    </script>
+  </body>
+</html>
