@@ -165,9 +165,13 @@
       .slot .drop-hint{ display:block; font-size:12.5px; color:var(--faint); margin-top:5px; }
       .slot.dragover{ border-color:var(--amber); background:rgba(242,169,59,.1); }
       .slot.filled{ border-style:solid; border-color:var(--green-line); background:var(--green-bg); }
-      .slot .placed{
-        display:block; font-weight:700; font-size:14.5px; color:#a9ecc9; margin-bottom:4px;
-      }
+      .slot .chip{ width:100%; margin:2px 0; }
+      .slot.filled .drop-hint{ display:none; }
+      .chip.wrong{ border-color:#ff8a8a; background:rgba(255,120,120,.15); }
+      .order-item.right{ border-color:var(--green-line); background:var(--green-bg); }
+      .order-item.wrong{ border-color:rgba(255,120,120,.6); background:var(--red-bg); }
+      .order-item.locked .move-btn{ visibility:hidden; }
+      .order-item.locked .grip{ visibility:hidden; }
       .round-wrap.locked-round{ opacity:.5; pointer-events:none; }
 
       /* ---------- HĐ2 ordering ---------- */
@@ -306,7 +310,7 @@
           </g>
         </svg>
         <h1>Bài 5 — Các chất độc hữu cơ phân lập bằng phương pháp cất kéo hơi nước: <span class="amber">Hoạt động tương tác (HĐ1–HĐ3)</span></h1>
-        <p class="tagline">“Hành trình của một hơi độc — từ bình cất đến giường bệnh.”</p>
+        <p class="tagline">HCN, ethanol và methanol — phân lập bằng phương pháp cất kéo hơi nước.</p>
       </header>
 
       <!-- ================= HĐ1 ================= -->
@@ -316,14 +320,14 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="#f2a93b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3"/><path d="M5 21h14"/><path d="M12 6 L5 6 M12 6 L19 6"/><path d="M5 6 l-2.2 5.4 a3.4 3.4 0 0 0 4.4 0 Z"/><path d="M19 6 l-2.2 5.4 a3.4 3.4 0 0 0 4.4 0 Z"/><path d="M9 21h6"/><path d="M12 15v6"/></svg>
           </div>
           <div>
-            <h2>HĐ1 — Nối chất độc với liều độc và dấu hiệu đặc trưng</h2>
+            <h2>HĐ1 — Nối chất độc với liều độc và triệu chứng ngộ độc</h2>
             <p class="act-sub">Kéo–thả trên máy tính, chạm–chạm trên điện thoại · Khoảng 10 phút</p>
           </div>
         </div>
         <div class="body">
           <div class="debai">
             <span class="debai-label">Đề bài</span>
-            <p>Nối mỗi thẻ ở Cột A với đúng một ngăn ở Cột B. Làm đúng cả 8 thẻ thì hoàn thành hoạt động.</p>
+            <p>Nối mỗi thẻ ở Cột A với đúng một ngăn ở Cột B. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần. Làm đúng cả 8 thẻ thì hoàn thành hoạt động.</p>
           </div>
 
           <div class="round-wrap" id="roundA-wrap">
@@ -338,10 +342,16 @@
                 <div class="slots" id="slotsA"></div>
               </div>
             </div>
+            <div class="act-tools">
+              <button class="btn primary" id="checkA" type="button">Kiểm tra</button>
+              <button class="btn ghost" id="resetA" type="button" disabled>Làm lại</button>
+              <button class="btn ghost" id="restartA" type="button" style="display:none">Bắt đầu lại từ đầu</button>
+            </div>
+            <div class="feedback" id="keyA" role="status"></div>
           </div>
 
           <div class="round-wrap locked-round" id="roundB-wrap">
-            <h3 class="round-title"><span class="round-tag">Vòng B</span>Nối chất độc với dấu hiệu đặc trưng</h3>
+            <h3 class="round-title"><span class="round-tag">Vòng B</span>Nối chất độc với triệu chứng ngộ độc</h3>
             <p class="round-locked-note" id="roundB-note">Vòng B mở sau khi bạn nối đúng cả 4 thẻ của Vòng A.</p>
             <div class="match-grid">
               <div>
@@ -349,17 +359,22 @@
                 <div class="tray" id="trayB"></div>
               </div>
               <div>
-                <p class="col-label">Cột B — Dấu hiệu đặc trưng</p>
+                <p class="col-label">Cột B — Triệu chứng ngộ độc</p>
                 <div class="slots" id="slotsB"></div>
               </div>
             </div>
+            <div class="act-tools">
+              <button class="btn primary" id="checkB" type="button" disabled>Kiểm tra</button>
+              <button class="btn ghost" id="resetB" type="button" disabled>Làm lại</button>
+              <button class="btn ghost" id="restartB" type="button" style="display:none">Bắt đầu lại từ đầu</button>
+            </div>
+            <div class="feedback" id="keyB" role="status"></div>
           </div>
 
           <div class="feedback hint" id="hd1-hint" role="status"></div>
           <div class="feedback ok" id="hd1-done" role="status"></div>
           <div class="act-tools">
             <span class="score-chip" id="hd1-score">Đã nối đúng: 0/8</span>
-            <button class="btn ghost" id="hd1-reset" type="button">Làm lại HĐ1</button>
           </div>
         </div>
       </section>
@@ -384,10 +399,12 @@
           <ol class="order-list" id="orderList"></ol>
           <div class="feedback info" id="hd2-feedback" role="status"></div>
           <div class="feedback ok" id="hd2-note" role="status"></div>
+          <div class="feedback info" id="hd2-key" role="status"></div>
           <div class="act-tools">
             <button class="btn primary" id="hd2-check" type="button">Kiểm tra thứ tự</button>
             <button class="btn" id="hd2-download" type="button" style="display:none">Tải sơ đồ trình tự (SVG)</button>
-            <button class="btn ghost" id="hd2-reset" type="button">Làm lại HĐ2</button>
+            <button class="btn ghost" id="hd2-reset" type="button" disabled>Làm lại</button>
+            <button class="btn ghost" id="hd2-restart" type="button" style="display:none">Bắt đầu lại từ đầu</button>
           </div>
         </div>
       </section>
@@ -410,7 +427,7 @@
             <p>Bạn là dược sĩ trực cấp cứu. Đọc 3 tình huống dưới đây và chọn đúng một phương án cho mỗi quyết định, kèm 1–2 câu giải thích căn cứ theo bài giảng.</p>
           </div>
           <div class="scenario">
-            <strong>Tình huống chung:</strong> 23 giờ, bạn là dược sĩ trực cấp cứu. Phòng cấp cứu đưa vào cùng lúc 3 trường hợp: một người uống rượu trắng lẫn methanol, đang nhìn mờ dần; một công nhân hít phải hơi độc trong đám cháy nhà có nhiều đồ plastic; một mẫu máu nghi nhiễm cyanid vừa gửi xuống phòng xét nghiệm. Bạn có 3 quyết định phải đưa ra. <em>(Tình huống giả định, không phải ca bệnh thật.)</em>
+            <strong>Tình huống chung:</strong> 23 giờ, bạn là dược sĩ trực cấp cứu. Phòng cấp cứu đưa vào cùng lúc 3 trường hợp: một người uống rượu trắng lẫn methanol, đang nhìn mờ dần; một công nhân hít phải hơi HCN trong đám cháy nhà có nhiều đồ plastic; một mẫu máu nghi nhiễm cyanid vừa gửi xuống phòng xét nghiệm. Bạn có 3 quyết định phải đưa ra. <em>(Tình huống giả định, không phải ca bệnh thật.)</em>
           </div>
           <div id="decisions"></div>
           <div class="feedback ok" id="hd3-done" role="status"></div>
@@ -458,6 +475,7 @@
         }
       };
       var hd1State = { score: 0, selected: null, roundDone: { A: 0, B: 0 }, finished: false };
+      var roundState = { A: { attempts: 0, retryUsed: false, done: false }, B: { attempts: 0, retryUsed: false, done: false } };
 
       function buildRound(key){
         var cfg = HD1_ROUNDS[key];
@@ -481,9 +499,10 @@
           tray.appendChild(b);
         });
         shuffle(cfg.pairs.map(function(p, i){ return i; })).forEach(function(idx){
-          var s = document.createElement("button");
-          s.type = "button";
+          var s = document.createElement("div");
           s.className = "slot";
+          s.setAttribute("role", "button");
+          s.tabIndex = 0;
           s.dataset.round = key;
           s.dataset.answer = idx;
           var t = document.createElement("span");
@@ -493,9 +512,15 @@
           h.className = "drop-hint";
           h.textContent = "Chạm vào thẻ đã chọn, hoặc kéo–thả thẻ vào đây";
           s.appendChild(t); s.appendChild(h);
-          s.addEventListener("click", function(){
+          s.addEventListener("click", function(ev){
+            if (ev.target.closest && ev.target.closest(".chip")) return;
             if (hd1State.selected && hd1State.selected.dataset.round === key){
-              attemptMatch(hd1State.selected, s);
+              placeMatch(hd1State.selected, s);
+            }
+          });
+          s.addEventListener("keydown", function(ev){
+            if ((ev.key === "Enter" || ev.key === " ") && hd1State.selected && hd1State.selected.dataset.round === key){
+              ev.preventDefault(); placeMatch(hd1State.selected, s);
             }
           });
           s.addEventListener("dragover", function(ev){ ev.preventDefault(); s.classList.add("dragover"); });
@@ -505,15 +530,27 @@
             var data = ev.dataTransfer.getData("text/plain").split(":");
             if (data[0] !== key) return;
             var chipEl = document.querySelector('.chip[data-round="' + key + '"][data-answer="' + data[1] + '"]');
-            if (chipEl) attemptMatch(chipEl, s);
+            if (chipEl) placeMatch(chipEl, s);
           });
           slots.appendChild(s);
+        });
+        tray.addEventListener("click", function(ev){
+          if (ev.target !== tray) return;
+          if (hd1State.selected) returnChipToTray(hd1State.selected);
+        });
+        tray.addEventListener("dragover", function(ev){ ev.preventDefault(); });
+        tray.addEventListener("drop", function(ev){
+          ev.preventDefault();
+          var data = ev.dataTransfer.getData("text/plain").split(":");
+          if (data[0] !== key) return;
+          var chipEl = document.querySelector('.chip[data-round="' + key + '"][data-answer="' + data[1] + '"]');
+          if (chipEl) returnChipToTray(chipEl);
         });
       }
 
       function selectChip(chip){
         if (chip.classList.contains("locked")) return;
-        if (chip.dataset.round === "B" && hd1State.roundDone.A < 4) return;
+        if (chip.dataset.round === "B" && !roundState.A.done) return;
         if (hd1State.selected === chip){
           chip.classList.remove("selected"); hd1State.selected = null; return;
         }
@@ -522,30 +559,83 @@
         chip.classList.add("selected");
       }
 
-      function attemptMatch(chip, slot){
-        var key = chip.dataset.round;
-        if (slot.classList.contains("filled")) return;
-        if (chip.dataset.answer === slot.dataset.answer){
-          chip.classList.remove("selected");
-          chip.classList.add("locked");
-          chip.draggable = false;
-          hd1State.selected = null;
-          var placed = document.createElement("span");
-          placed.className = "placed";
-          placed.textContent = "✓ " + chip.textContent;
-          slot.insertBefore(placed, slot.firstChild);
-          var hint = slot.querySelector(".drop-hint");
-          if (hint) hint.remove();
-          slot.classList.add("filled");
-          chip.remove();
-          hd1State.score++;
-          hd1State.roundDone[key]++;
-          el("hd1-hint").classList.remove("show");
-          el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
-          if (key === "A" && hd1State.roundDone.A === 4){
+      function returnChipToTray(chip){
+        var slot = chip.closest(".slot");
+        if (slot) slot.classList.remove("filled");
+        el(HD1_ROUNDS[chip.dataset.round].trayId).appendChild(chip);
+        chip.classList.remove("selected", "wrong");
+        if (hd1State.selected === chip) hd1State.selected = null;
+      }
+
+      function placeMatch(chip, slot){
+        if (chip.classList.contains("locked")) return;
+        var occupant = slot.querySelector(".chip");
+        if (occupant && occupant !== chip) returnChipToTray(occupant);
+        var oldSlot = chip.closest(".slot");
+        if (oldSlot && oldSlot !== slot) oldSlot.classList.remove("filled");
+        slot.appendChild(chip);
+        slot.classList.add("filled");
+        chip.classList.remove("selected", "wrong");
+        hd1State.selected = null;
+      }
+
+      function showKey(key){
+        var cfg = HD1_ROUNDS[key];
+        var items = cfg.pairs.map(function(pr){
+          return "<li>\u201c" + pr.chip + "\u201d \u2192 " + pr.slot + "</li>";
+        }).join("");
+        var src = key === "A"
+          ? "Ngu\u1ed3n: m\u1ee5c 5.1.4 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a HCN), 5.2.5 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a ethanol), 5.3.5 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a methanol)."
+          : "Ngu\u1ed3n: m\u1ee5c 5.1.6.1, 5.1.6.2 (\u0110\u1ed9c t\u00ednh c\u1ee7a HCN), 5.2.8 v\u00e0 5.3.7 (Tri\u1ec7u ch\u1ee9ng ng\u1ed9 \u0111\u1ed9c).";
+        var keyEl = el("key" + key);
+        keyEl.className = "feedback info show";
+        keyEl.innerHTML = "<strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong><ul>" + items + "</ul><p>" + src + "</p><p>" + cfg.hint + "</p>";
+      }
+      function hideKey(key){
+        var keyEl = el("key" + key);
+        keyEl.className = "feedback";
+        keyEl.innerHTML = "";
+      }
+
+      function checkRound(key){
+        var st = roundState[key];
+        if (st.done) return;
+        if (key === "B" && !roundState.A.done) return;
+        var cfg = HD1_ROUNDS[key];
+        var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-round="' + key + '"]'));
+        var anyPlaced = chips.some(function(c){ return !!c.closest(".slot"); });
+        var hintBox = el("hd1-hint");
+        if (!anyPlaced){
+          hintBox.textContent = "Chưa đặt thẻ nào vào ngăn. Hãy đặt các thẻ vào ngăn trước khi kiểm tra.";
+          hintBox.className = "feedback hint show";
+          return;
+        }
+        st.attempts++;
+        var correct = 0;
+        chips.forEach(function(chip){
+          if (chip.classList.contains("locked")){ correct++; return; }
+          var slot = chip.closest(".slot");
+          if (slot && parseInt(slot.dataset.answer, 10) === parseInt(chip.dataset.answer, 10)){
+            chip.classList.add("locked");
+            chip.classList.remove("wrong");
+            chip.draggable = false;
+            correct++;
+          } else if (slot){
+            chip.classList.add("wrong");
+          }
+        });
+        hd1State.roundDone[key] = correct;
+        hd1State.score = hd1State.roundDone.A + hd1State.roundDone.B;
+        el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
+        if (correct === 4){
+          st.done = true;
+          hintBox.classList.remove("show");
+          hideKey(key);
+          if (key === "A"){
             el("roundB-wrap").classList.remove("locked-round");
             var note = el("roundB-note");
             if (note) note.remove();
+            el("checkB").disabled = false;
           }
           if (hd1State.score === 8 && !hd1State.finished){
             hd1State.finished = true;
@@ -554,32 +644,50 @@
             done.classList.add("show");
             el("act2").classList.remove("locked");
           }
+        } else if (st.attempts === 1){
+          hintBox.textContent = "Đúng " + correct + "/4 thẻ ở vòng này. Các thẻ đúng đã được khóa lại; các thẻ sai vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). " + cfg.hint;
+          hintBox.className = "feedback hint show";
+          el(key === "A" ? "resetA" : "resetB").disabled = false;
         } else {
-          chip.classList.add("shake");
-          setTimeout(function(){ chip.classList.remove("shake"); }, 650);
-          var hintBox = el("hd1-hint");
-          hintBox.textContent = "Chưa đúng. " + HD1_ROUNDS[key].hint;
-          hintBox.classList.add("show");
+          hintBox.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/4). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại vòng này.";
+          hintBox.className = "feedback hint show";
+          showKey(key);
+          el(key === "A" ? "restartA" : "restartB").style.display = "";
+          el(key === "A" ? "resetA" : "resetB").disabled = true;
         }
+      }
+      function retryRound(key){
+        var st = roundState[key];
+        if (st.done || st.attempts !== 1 || st.retryUsed) return;
+        st.retryUsed = true;
+        buildRound(key);
+        hd1State.roundDone[key] = 0;
+        hd1State.score = hd1State.roundDone.A + hd1State.roundDone.B;
+        el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
+        hideKey(key);
+        el("hd1-hint").classList.remove("show");
+        el(key === "A" ? "resetA" : "resetB").disabled = true;
+      }
+      function restartRound(key){
+        roundState[key] = { attempts: 0, retryUsed: false, done: false };
+        buildRound(key);
+        hd1State.roundDone[key] = 0;
+        hd1State.score = hd1State.roundDone.A + hd1State.roundDone.B;
+        el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
+        hideKey(key);
+        el("hd1-hint").classList.remove("show");
+        el(key === "A" ? "resetA" : "resetB").disabled = true;
+        el(key === "A" ? "restartA" : "restartB").style.display = "none";
       }
 
-      function resetHD1(){
-        hd1State = { score: 0, selected: null, roundDone: { A: 0, B: 0 }, finished: false };
-        buildRound("A"); buildRound("B");
-        el("roundB-wrap").classList.add("locked-round");
-        if (!el("roundB-note")){
-          var p = document.createElement("p");
-          p.className = "round-locked-note"; p.id = "roundB-note";
-          p.textContent = "Vòng B mở sau khi bạn nối đúng cả 4 thẻ của Vòng A.";
-          var wrap = el("roundB-wrap");
-          wrap.insertBefore(p, wrap.children[1]);
-        }
-        el("hd1-score").textContent = "Đã nối đúng: 0/8";
-        el("hd1-hint").classList.remove("show");
-        el("hd1-done").classList.remove("show");
-      }
       buildRound("A"); buildRound("B");
-      el("hd1-reset").addEventListener("click", resetHD1);
+      el("checkA").addEventListener("click", function(){ checkRound("A"); });
+      el("checkB").addEventListener("click", function(){ checkRound("B"); });
+      el("resetA").addEventListener("click", function(){ retryRound("A"); });
+      el("resetB").addEventListener("click", function(){ retryRound("B"); });
+      el("restartA").addEventListener("click", function(){ restartRound("A"); });
+      el("restartB").addEventListener("click", function(){ restartRound("B"); });
+
 
       /* ================= HĐ2 ================= */
       var HD2_CARDS = {
@@ -591,12 +699,15 @@
       };
       var HD2_CORRECT = ["b", "e", "d", "a", "c"];
       var hd2Done = false;
+      var hd2State = { attempts: 0, retryUsed: false, done: false };
+      var hd2InitialOrder = null;
 
-      function buildOrder(){
+      function buildOrder(fromOrder){
         var list = el("orderList");
         list.innerHTML = "";
-        var order = shuffle(Object.keys(HD2_CARDS));
+        var order = fromOrder ? fromOrder.slice() : shuffle(Object.keys(HD2_CARDS));
         if (order.join() === HD2_CORRECT.join()) order.reverse();
+        hd2InitialOrder = order.slice();
         order.forEach(function(code){
           var li = document.createElement("li");
           li.className = "order-item";
@@ -621,6 +732,7 @@
           mv.appendChild(up); mv.appendChild(dn);
           li.appendChild(pos); li.appendChild(grip); li.appendChild(txt); li.appendChild(mv);
           li.addEventListener("dragstart", function(ev){
+            if (el("act2").classList.contains("locked") || li.classList.contains("locked")) return;
             ev.dataTransfer.setData("text/plain", code);
             ev.dataTransfer.effectAllowed = "move";
             li.classList.add("dragging");
@@ -649,6 +761,7 @@
         }
       }
       function moveItem(li, dir){
+        if (li.classList.contains("locked")) return;
         var list = el("orderList");
         if (dir < 0 && li.previousElementSibling) list.insertBefore(li, li.previousElementSibling);
         if (dir > 0 && li.nextElementSibling) list.insertBefore(li.nextElementSibling, li);
@@ -690,13 +803,25 @@
         return out;
       }
       el("hd2-check").addEventListener("click", function(){
+        if (el("act2").classList.contains("locked") || hd2State.done) return;
+        hd2State.attempts++;
         var items = el("orderList").children;
         var correct = 0;
         for (var i = 0; i < items.length; i++){
-          if (items[i].dataset.code === HD2_CORRECT[i]) correct++;
+          var li = items[i];
+          li.classList.remove("wrong", "right");
+          if (li.dataset.code === HD2_CORRECT[i]){
+            correct++;
+            li.classList.add("right", "locked");
+            li.draggable = false;
+          } else {
+            li.classList.add("wrong");
+          }
         }
+        refreshOrderUI();
         var fb = el("hd2-feedback");
         if (correct === 5){
+          hd2State.done = true;
           fb.className = "feedback ok show";
           fb.textContent = "Đúng cả 5 bước. Trình tự cấp cứu đã hoàn chỉnh — bạn có thể tải sơ đồ trình tự về để ôn tập.";
           var note = el("hd2-note");
@@ -704,10 +829,18 @@
           note.classList.add("show");
           el("hd2-download").style.display = "";
           if (!hd2Done){ hd2Done = true; el("act3").classList.remove("locked"); }
+        } else if (hd2State.attempts === 1){
+          fb.className = "feedback info show";
+          fb.textContent = "Bạn có " + correct + "/5 thẻ đúng vị trí. Các bước đúng đã được khóa lại; các bước tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).";
+          el("hd2-reset").disabled = false;
         } else {
           fb.className = "feedback info show";
-          fb.textContent = "Bạn có " + correct + "/5 thẻ đúng vị trí. Hãy sắp xếp lại rồi kiểm tra lần nữa.";
-          el("hd2-note").classList.remove("show");
+          fb.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/5). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.";
+          var keyEl = el("hd2-key");
+          keyEl.className = "feedback info show";
+          keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ol>" + HD2_CORRECT.map(function(c){ return "<li>" + HD2_CARDS[c] + "</li>"; }).join("") + "</ol><p>Nguồn: mục 5.1.7.1 (Điều trị không chuyên biệt — ngộ độc qua đường hô hấp).</p>";
+          el("hd2-restart").style.display = "";
+          el("hd2-reset").disabled = true;
         }
       });
       el("hd2-download").addEventListener("click", function(){
@@ -722,10 +855,24 @@
         setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
       });
       el("hd2-reset").addEventListener("click", function(){
+        if (hd2State.done || hd2State.attempts !== 1 || hd2State.retryUsed) return;
+        hd2State.retryUsed = true;
+        buildOrder(hd2InitialOrder);
+        el("hd2-feedback").classList.remove("show");
+        el("hd2-note").classList.remove("show");
+        el("hd2-key").classList.remove("show");
+        el("hd2-download").style.display = "none";
+        el("hd2-reset").disabled = true;
+      });
+      el("hd2-restart").addEventListener("click", function(){
+        hd2State = { attempts: 0, retryUsed: false, done: false };
         buildOrder();
         el("hd2-feedback").classList.remove("show");
         el("hd2-note").classList.remove("show");
+        el("hd2-key").classList.remove("show");
         el("hd2-download").style.display = "none";
+        el("hd2-reset").disabled = true;
+        el("hd2-restart").style.display = "none";
       });
       buildOrder();
 
@@ -745,7 +892,7 @@
         },
         {
           title: "Quyết định 2 — Cấp cứu ngộ độc HCN qua đường hô hấp",
-          q: "Công nhân hít hơi độc trong đám cháy nhà có nhiều đồ plastic đang cháy, nhức đầu, chóng mặt, khó thở, nhịp tim nhanh. Bạn xử trí bước đầu ra sao và tính thời gian tiêm hết 10 ml dung dịch natri nitrit 3% với tốc độ 2,5 ml/phút như thế nào?",
+          q: "Công nhân hít hơi HCN trong đám cháy nhà có nhiều đồ plastic đang cháy, nhức đầu, chóng mặt, khó thở, nhịp tim nhanh. Bạn xử trí bước đầu ra sao và tính thời gian tiêm hết 10 ml dung dịch natri nitrit 3% với tốc độ 2,5 ml/phút như thế nào?",
           options: [
             "Đưa nạn nhân ra khỏi môi trường nhiễm độc, cho thở oxygen 100% hay hỗn hợp carbogen; tiêm natri nitrit 3% (300 mg/10 ml) với tốc độ 2,5 ml/phút — hết 10 ml trong 4 phút.",
             "Rửa dạ dày càng sớm càng tốt rồi cho uống than hoạt và tẩy xổ nhẹ.",
