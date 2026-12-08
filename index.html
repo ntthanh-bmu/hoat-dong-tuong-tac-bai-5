@@ -838,7 +838,7 @@
           fb.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/5). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.";
           var keyEl = el("hd2-key");
           keyEl.className = "feedback info show";
-          keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ol>" + HD2_CORRECT.map(function(c){ return "<li>" + HD2_CARDS[c] + "</li>"; }).join("") + "</ol><p>Nguồn: mục 5.1.7.1 (Điều trị không chuyên biệt — ngộ độc qua đường hô hấp).</p>";
+          keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ol>" + HD2_CORRECT.map(function(c){ return "<li>" + HD2_CARDS[c] + "</li>"; }).join("") + "</ol>";
           el("hd2-restart").style.display = "";
           el("hd2-reset").disabled = true;
         }
