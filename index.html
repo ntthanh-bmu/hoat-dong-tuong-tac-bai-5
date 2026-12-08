@@ -129,6 +129,11 @@
       .feedback.ok{ background:var(--green-bg); border:1px solid var(--green-line); color:#c9f5e0; }
       .feedback.bad{ background:var(--red-bg); border:1px solid rgba(255,120,120,.5); color:#ffd9d9; }
       .feedback.info{ background:rgba(38,84,140,.2); border:1px solid var(--line); color:#d7e4f5; }
+      .hint-box{ margin-top:12px; padding:12px 14px; border-radius:12px; font-size:14.5px; background:rgba(242,169,59,.1); border:1px solid rgba(242,169,59,.45); color:#ffe3b3; }
+      .hint-box h3{ margin:0 0 6px; font-size:15px; color:var(--amber-soft); }
+      .hint-box ul{ margin:6px 0 0; padding-left:20px; }
+      .retry-reminder{ margin-top:10px; padding:12px 14px; border-radius:12px; font-size:14.5px; font-weight:700; background:rgba(242,169,59,.16); border:1.5px solid var(--amber); color:#ffe3b3; }
+      .option.wrong{ border-color:rgba(255,120,120,.6); background:var(--red-bg); }
 
       /* ---------- HĐ1 matching ---------- */
       .round-title{ font-size:16px; font-weight:700; margin:20px 0 4px; }
@@ -327,7 +332,7 @@
         <div class="body">
           <div class="debai">
             <span class="debai-label">Đề bài</span>
-            <p>Nối mỗi thẻ ở Cột A với đúng một ngăn ở Cột B. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần. Làm đúng cả 8 thẻ thì hoàn thành hoạt động.</p>
+            <p>Hãy nối mỗi thẻ ở Cột A với đúng một ngăn ở Cột B. Thẻ đặt sai vẫn ở lại trong ngăn — bấm “Kiểm tra” để chấm cả vòng một lần; sau lần chấm đầu được “Làm lại” 1 lần. Làm đúng cả 8 thẻ thì hoàn thành hoạt động.</p>
           </div>
 
           <div class="round-wrap" id="roundA-wrap">
@@ -345,7 +350,6 @@
             <div class="act-tools">
               <button class="btn primary" id="checkA" type="button">Kiểm tra</button>
               <button class="btn ghost" id="resetA" type="button" disabled>Làm lại</button>
-              <button class="btn ghost" id="restartA" type="button" style="display:none">Bắt đầu lại từ đầu</button>
             </div>
             <div class="feedback" id="keyA" role="status"></div>
           </div>
@@ -366,7 +370,6 @@
             <div class="act-tools">
               <button class="btn primary" id="checkB" type="button" disabled>Kiểm tra</button>
               <button class="btn ghost" id="resetB" type="button" disabled>Làm lại</button>
-              <button class="btn ghost" id="restartB" type="button" style="display:none">Bắt đầu lại từ đầu</button>
             </div>
             <div class="feedback" id="keyB" role="status"></div>
           </div>
@@ -394,17 +397,17 @@
         <div class="body">
           <div class="debai">
             <span class="debai-label">Đề bài</span>
-            <p>Sắp xếp 5 bước dưới đây theo đúng trình tự xử trí một nạn nhân hít phải hơi HCN, từ bước đầu tiên đến bước cuối cùng.</p>
+            <p>Hãy sắp xếp 5 bước dưới đây theo đúng trình tự xử trí một nạn nhân hít phải hơi HCN, từ bước đầu tiên đến bước cuối cùng.</p>
           </div>
           <ol class="order-list" id="orderList"></ol>
           <div class="feedback info" id="hd2-feedback" role="status"></div>
+          <div class="feedback" id="hd2-hint" role="status"></div>
           <div class="feedback ok" id="hd2-note" role="status"></div>
           <div class="feedback info" id="hd2-key" role="status"></div>
           <div class="act-tools">
             <button class="btn primary" id="hd2-check" type="button">Kiểm tra thứ tự</button>
             <button class="btn" id="hd2-download" type="button" style="display:none">Tải sơ đồ trình tự (SVG)</button>
             <button class="btn ghost" id="hd2-reset" type="button" disabled>Làm lại</button>
-            <button class="btn ghost" id="hd2-restart" type="button" style="display:none">Bắt đầu lại từ đầu</button>
           </div>
         </div>
       </section>
@@ -424,7 +427,7 @@
         <div class="body">
           <div class="debai">
             <span class="debai-label">Đề bài</span>
-            <p>Bạn là dược sĩ trực cấp cứu. Đọc 3 tình huống dưới đây và chọn đúng một phương án cho mỗi quyết định, kèm 1–2 câu giải thích căn cứ theo bài giảng.</p>
+            <p>Hãy chọn đúng một phương án cho mỗi quyết định sau khi đọc 3 tình huống dưới đây, kèm 1–2 câu giải thích căn cứ theo bài giảng.</p>
           </div>
           <div class="scenario">
             <strong>Tình huống chung:</strong> 23 giờ, bạn là dược sĩ trực cấp cứu. Phòng cấp cứu đưa vào cùng lúc 3 trường hợp: một người uống rượu trắng lẫn methanol, đang nhìn mờ dần; một công nhân hít phải hơi HCN trong đám cháy nhà có nhiều đồ plastic; một mẫu máu nghi nhiễm cyanid vừa gửi xuống phòng xét nghiệm. Bạn có 3 quyết định phải đưa ra. <em>(Tình huống giả định, không phải ca bệnh thật.)</em>
@@ -433,7 +436,7 @@
           <div class="feedback ok" id="hd3-done" role="status"></div>
           <div class="act-tools">
             <span class="score-chip" id="hd3-score">Quyết định đúng: 0/3</span>
-            <button class="btn ghost" id="hd3-reset" type="button">Làm lại HĐ3</button>
+            <button class="btn ghost" id="hd3-reset" type="button" style="display:none">Làm lại HĐ3</button>
           </div>
         </div>
       </section>
@@ -451,11 +454,22 @@
       }
       function el(id){ return document.getElementById(id); }
 
+      var REMINDER_TEXT = "Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+      function hintBoxHTML(hints){
+        var items = hints.map(function(h){ return "<li>" + h + "</li>"; }).join("");
+        return '<div class="hint-box"><h3>G\u1ee3i \u00fd \u00f4n t\u1eadp</h3><ul>' + items + '</ul></div><div class="retry-reminder">' + REMINDER_TEXT + '</div>';
+      }
+
       /* ================= HĐ1 ================= */
       var HD1_ROUNDS = {
         A: {
           trayId: "trayA", slotsId: "slotsA",
-          hint: "Nhớ lại bảng liều độc ở mục 5.1.4, 5.2.5, 5.3.5: HCN tính bằng ppm trong không khí, muối cyanid tính bằng mg, ethanol tính theo kg thể trọng, methanol là thể tích cố định 75 ml.",
+          hints: [
+            "Ôn lại liều độc của hơi HCN qua đường hô hấp.",
+            "Ôn lại liều gây tử vong của muối cyanid uống đối với người lớn.",
+            "Ôn lại liều có thể gây chết của ethanol ở người lớn theo kg thể trọng.",
+            "Ôn lại liều tử vong trung bình của methanol đối với người lớn."
+          ],
           pairs: [
             { chip: "Hơi HCN (qua đường hô hấp)", slot: "Ngộ độc cấp ở nồng độ 50 ppm" },
             { chip: "Muối cyanid uống (KCN, NaCN)", slot: "Liều gây tử vong 150–200 mg đối với người lớn" },
@@ -465,7 +479,12 @@
         },
         B: {
           trayId: "trayB", slotsId: "slotsB",
-          hint: "Cặp dễ nhầm nhất: “nhìn mờ, nhìn đôi” thuộc về methanol, không thuộc về ethanol; “chết sau 30 phút” là ngộ độc bán cấp, còn ngộ độc cấp chết sau 1–2 phút.",
+          hints: [
+            "Ôn lại triệu chứng ngộ độc cấp của HCN và thời gian tử vong.",
+            "Ôn lại triệu chứng ngộ độc bán cấp của HCN.",
+            "Ôn lại triệu chứng ngộ độc methanol ở mắt: nhìn mờ, nhìn đôi, có thể dẫn đến mù hẳn.",
+            "Ôn lại triệu chứng ngộ độc mạn của ethanol ở gan, tụy và thần kinh."
+          ],
           pairs: [
             { chip: "HCN — ngộ độc cấp", slot: "Triệu chứng xuất hiện rất nhanh, chết sau 1–2 phút" },
             { chip: "HCN — ngộ độc bán cấp", slot: "Chết sau 30 phút" },
@@ -584,12 +603,9 @@
         var items = cfg.pairs.map(function(pr){
           return "<li>\u201c" + pr.chip + "\u201d \u2192 " + pr.slot + "</li>";
         }).join("");
-        var src = key === "A"
-          ? "Ngu\u1ed3n: m\u1ee5c 5.1.4 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a HCN), 5.2.5 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a ethanol), 5.3.5 (Li\u1ec1u \u0111\u1ed9c c\u1ee7a methanol)."
-          : "Ngu\u1ed3n: m\u1ee5c 5.1.6.1, 5.1.6.2 (\u0110\u1ed9c t\u00ednh c\u1ee7a HCN), 5.2.8 v\u00e0 5.3.7 (Tri\u1ec7u ch\u1ee9ng ng\u1ed9 \u0111\u1ed9c).";
         var keyEl = el("key" + key);
         keyEl.className = "feedback info show";
-        keyEl.innerHTML = "<strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong><ul>" + items + "</ul><p>" + src + "</p><p>" + cfg.hint + "</p>";
+        keyEl.innerHTML = "<strong>\u0110\u00e1p \u00e1n \u0111\u00fang:</strong><ul>" + items + "</ul>";
       }
       function hideKey(key){
         var keyEl = el("key" + key);
@@ -612,6 +628,7 @@
         }
         st.attempts++;
         var correct = 0;
+        var wrongIdx = [];
         chips.forEach(function(chip){
           if (chip.classList.contains("locked")){ correct++; return; }
           var slot = chip.closest(".slot");
@@ -622,6 +639,9 @@
             correct++;
           } else if (slot){
             chip.classList.add("wrong");
+            wrongIdx.push(parseInt(chip.dataset.answer, 10));
+          } else {
+            wrongIdx.push(parseInt(chip.dataset.answer, 10));
           }
         });
         hd1State.roundDone[key] = correct;
@@ -645,14 +665,13 @@
             el("act2").classList.remove("locked");
           }
         } else if (st.attempts === 1){
-          hintBox.textContent = "Đúng " + correct + "/4 thẻ ở vòng này. Các thẻ đúng đã được khóa lại; các thẻ sai vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần). " + cfg.hint;
-          hintBox.className = "feedback hint show";
+          hintBox.innerHTML = "<strong>Đúng " + correct + "/4 thẻ ở vòng này.</strong> Các thẻ đúng đã được khóa lại; các thẻ sai vẫn ở trong ngăn — bạn có thể kéo chúng sang ngăn khác, hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần)." + hintBoxHTML(wrongIdx.map(function(i){ return cfg.hints[i]; }));
+          hintBox.className = "feedback show";
           el(key === "A" ? "resetA" : "resetB").disabled = false;
         } else {
-          hintBox.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/4). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại vòng này.";
+          hintBox.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/4). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ lý thuyết rồi ôn lại.";
           hintBox.className = "feedback hint show";
           showKey(key);
-          el(key === "A" ? "restartA" : "restartB").style.display = "";
           el(key === "A" ? "resetA" : "resetB").disabled = true;
         }
       }
@@ -668,25 +687,11 @@
         el("hd1-hint").classList.remove("show");
         el(key === "A" ? "resetA" : "resetB").disabled = true;
       }
-      function restartRound(key){
-        roundState[key] = { attempts: 0, retryUsed: false, done: false };
-        buildRound(key);
-        hd1State.roundDone[key] = 0;
-        hd1State.score = hd1State.roundDone.A + hd1State.roundDone.B;
-        el("hd1-score").textContent = "Đã nối đúng: " + hd1State.score + "/8";
-        hideKey(key);
-        el("hd1-hint").classList.remove("show");
-        el(key === "A" ? "resetA" : "resetB").disabled = true;
-        el(key === "A" ? "restartA" : "restartB").style.display = "none";
-      }
-
       buildRound("A"); buildRound("B");
       el("checkA").addEventListener("click", function(){ checkRound("A"); });
       el("checkB").addEventListener("click", function(){ checkRound("B"); });
       el("resetA").addEventListener("click", function(){ retryRound("A"); });
       el("resetB").addEventListener("click", function(){ retryRound("B"); });
-      el("restartA").addEventListener("click", function(){ restartRound("A"); });
-      el("restartB").addEventListener("click", function(){ restartRound("B"); });
 
 
       /* ================= HĐ2 ================= */
@@ -698,6 +703,13 @@
         e: "Làm hô hấp nhân tạo, cho thở oxygen 100% hay hỗn hợp carbogen."
       };
       var HD2_CORRECT = ["b", "e", "d", "a", "c"];
+      var HD2_HINTS = {
+        b: "Ôn lại bước đầu tiên khi cấp cứu ngộ độc cyanid qua đường hô hấp.",
+        e: "Ôn lại biện pháp hô hấp khi cấp cứu ngộ độc cyanid qua đường hô hấp.",
+        d: "Ôn lại thuốc trợ tim dùng khi cấp cứu ngộ độc cyanid.",
+        a: "Ôn lại bộ KIT antidote của cyanid và trình tự dùng các thuốc trong bộ KIT.",
+        c: "Ôn lại cách điều trị triệu chứng sau khi đã dùng thuốc giải độc cyanid."
+      };
       var hd2Done = false;
       var hd2State = { attempts: 0, retryUsed: false, done: false };
       var hd2InitialOrder = null;
@@ -825,21 +837,31 @@
           fb.className = "feedback ok show";
           fb.textContent = "Đúng cả 5 bước. Trình tự cấp cứu đã hoàn chỉnh — bạn có thể tải sơ đồ trình tự về để ôn tập.";
           var note = el("hd2-note");
-          note.textContent = "Lưu ý: tiêm ouabain thẳng vào tim áp dụng khi có trụy tim mạch, không phải bước mặc định cho mọi nạn nhân (mục 5.1.7.1).";
+          note.textContent = "Lưu ý: tiêm ouabain thẳng vào tim áp dụng khi có trụy tim mạch, không phải bước mặc định cho mọi nạn nhân.";
+          el("hd2-hint").className = "feedback";
+          el("hd2-hint").innerHTML = "";
           note.classList.add("show");
           el("hd2-download").style.display = "";
           if (!hd2Done){ hd2Done = true; el("act3").classList.remove("locked"); }
         } else if (hd2State.attempts === 1){
           fb.className = "feedback info show";
           fb.textContent = "Bạn có " + correct + "/5 thẻ đúng vị trí. Các bước đúng đã được khóa lại; các bước tô đỏ vẫn có thể kéo đổi chỗ — hoặc bấm “Làm lại” để xếp lại từ đầu (chỉ được làm lại 1 lần).";
+          var hintEl = el("hd2-hint");
+          var wrongHints = [];
+          for (var i = 0; i < items.length; i++){
+            if (items[i].dataset.code !== HD2_CORRECT[i]) wrongHints.push(HD2_HINTS[items[i].dataset.code]);
+          }
+          hintEl.innerHTML = hintBoxHTML(wrongHints);
+          hintEl.className = "feedback show";
           el("hd2-reset").disabled = false;
         } else {
           fb.className = "feedback info show";
-          fb.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/5). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ rồi bấm “Bắt đầu lại từ đầu” để làm lại hoạt động này.";
+          fb.textContent = "Lần chấm thứ hai vẫn chưa đúng hết (đúng " + correct + "/5). Đáp án đúng ở ngay dưới đây — hãy đọc kỹ lý thuyết rồi ôn lại.";
+          el("hd2-hint").className = "feedback";
+          el("hd2-hint").innerHTML = "";
           var keyEl = el("hd2-key");
           keyEl.className = "feedback info show";
           keyEl.innerHTML = "<strong>Đáp án đúng:</strong><ol>" + HD2_CORRECT.map(function(c){ return "<li>" + HD2_CARDS[c] + "</li>"; }).join("") + "</ol>";
-          el("hd2-restart").style.display = "";
           el("hd2-reset").disabled = true;
         }
       });
@@ -861,18 +883,10 @@
         el("hd2-feedback").classList.remove("show");
         el("hd2-note").classList.remove("show");
         el("hd2-key").classList.remove("show");
+        el("hd2-hint").classList.remove("show");
+        el("hd2-hint").innerHTML = "";
         el("hd2-download").style.display = "none";
         el("hd2-reset").disabled = true;
-      });
-      el("hd2-restart").addEventListener("click", function(){
-        hd2State = { attempts: 0, retryUsed: false, done: false };
-        buildOrder();
-        el("hd2-feedback").classList.remove("show");
-        el("hd2-note").classList.remove("show");
-        el("hd2-key").classList.remove("show");
-        el("hd2-download").style.display = "none";
-        el("hd2-reset").disabled = true;
-        el("hd2-restart").style.display = "none";
       });
       buildOrder();
 
@@ -888,7 +902,7 @@
             "Thẩm phân máu ngay, không rửa dạ dày, không dùng thuốc ngăn chuyển hóa."
           ],
           correct: 0,
-          feedback: "Đáp án A đúng: ngăn chặn sự chuyển hóa của methanol bằng ethanol hay 4-methyl pyrazol (cạnh tranh enzym ADH); rửa dạ dày bằng NaHCO3 không quá 2 giờ sau khi ngộ độc qua đường tiêu hóa; điều trị nhiễm acid chuyển hóa bằng NaHCO3; tăng thải trừ bằng acid folic (tiêm IV 1 mg/kg) hay thẩm phân máu. Chống chỉ định gây nôn bằng Ipecca. Phương án B sai vì gây nôn bằng Ipecca là chống chỉ định; C dùng cách xử trí ngộ độc cyanid qua đường tiêu hóa; D bỏ qua thuốc ngăn chuyển hóa (mục 5.3.8)."
+          feedback: "Đáp án A đúng: ngăn chặn sự chuyển hóa của methanol bằng ethanol hay 4-methyl pyrazol (cạnh tranh enzym ADH); rửa dạ dày bằng NaHCO3 không quá 2 giờ sau khi ngộ độc qua đường tiêu hóa; điều trị nhiễm acid chuyển hóa bằng NaHCO3; tăng thải trừ bằng acid folic (tiêm IV 1 mg/kg) hay thẩm phân máu. Chống chỉ định gây nôn bằng Ipecca. Phương án B sai vì gây nôn bằng Ipecca là chống chỉ định; C dùng cách xử trí ngộ độc cyanid qua đường tiêu hóa; D bỏ qua thuốc ngăn chuyển hóa."
         },
         {
           title: "Quyết định 2 — Cấp cứu ngộ độc HCN qua đường hô hấp",
@@ -900,7 +914,7 @@
             "Đưa nạn nhân ra khỏi môi trường nhiễm độc, tiêm ouabain thẳng vào tim ngay, không cho thở oxygen."
           ],
           correct: 0,
-          feedback: "Đáp án A đúng: đưa nạn nhân ra khỏi môi trường nhiễm độc, làm hô hấp nhân tạo, cho thở oxygen 100% hay hỗn hợp carbogen; natri nitrit 3% (300 mg/10 ml) tiêm với tốc độ 2,5 ml/phút thì hết 10 ml trong 4 phút (10 chia cho 2,5); tiếp theo là natri thiosulfat 50 ml dung dịch 25% (12,5 g). Phương án B là xử trí đường tiêu hóa; C và D tiêm ouabain thẳng vào tim ngay — biện pháp này áp dụng khi có trụy tim mạch (mục 5.1.7)."
+          feedback: "Đáp án A đúng: đưa nạn nhân ra khỏi môi trường nhiễm độc, làm hô hấp nhân tạo, cho thở oxygen 100% hay hỗn hợp carbogen; natri nitrit 3% (300 mg/10 ml) tiêm với tốc độ 2,5 ml/phút thì hết 10 ml trong 4 phút (10 chia cho 2,5); tiếp theo là natri thiosulfat 50 ml dung dịch 25% (12,5 g). Phương án B là xử trí đường tiêu hóa; C và D tiêm ouabain thẳng vào tim ngay — biện pháp này áp dụng khi có trụy tim mạch."
         },
         {
           title: "Quyết định 3 — Chọn phương pháp định lượng cyanid",
@@ -912,10 +926,15 @@
             "Oxy hóa mẫu bằng KMnO4/H2SO4 rồi phát hiện formaldehyd bằng thuốc thử Schiff cho màu tím sẫm."
           ],
           correct: 0,
-          feedback: "Đáp án A đúng: máu toàn phần chứa cyanid được xử lý bằng kỹ thuật vi khuếch tán, thêm pyridin, acid barbituric và cloramin T tạo phức màu đỏ, đo độ hấp thu ở 580 nm. Phương án B là phương pháp Nicloux định lượng ethanol trong máu; C là cách định lượng ethanol bằng cồn kế; D là bước định tính methanol (mục 5.1.8, 5.2.9, 5.3.9)."
+          feedback: "Đáp án A đúng: máu toàn phần chứa cyanid được xử lý bằng kỹ thuật vi khuếch tán, thêm pyridin, acid barbituric và cloramin T tạo phức màu đỏ, đo độ hấp thu ở 580 nm. Phương án B là phương pháp Nicloux định lượng ethanol trong máu; C là cách định lượng ethanol bằng cồn kế; D là bước định tính methanol."
         }
       ];
       var hd3State = { done: 0, finished: false };
+      var HD3_HINTS = [
+        "Ôn lại cách ngăn methanol biến thành aldehyd formic và acid formic, cách rửa dạ dày và biện pháp chống chỉ định gây nôn bằng Ipecca.",
+        "Ôn lại trình tự cấp cứu ngộ độc HCN qua đường hô hấp và liều dùng, tốc độ tiêm natri nitrit.",
+        "Ôn lại phương pháp định lượng cyanid trong máu toàn phần, thuốc thử tạo phức màu đỏ và bước sóng đo."
+      ];
       var letters = ["A", "B", "C", "D"];
 
       function buildDecisions(){
@@ -980,12 +999,22 @@
           var attempts = 0;
           checkBtn.addEventListener("click", function(){
             if (selected.value < 0) return;
+            if (attempts >= 2) return;
             attempts++;
             att.textContent = "Số lần thử quyết định này: " + attempts;
             att.classList.add("show");
-            fb.textContent = dec.feedback;
             if (selected.value === dec.correct){
-              fb.className = "feedback ok show";
+              /* STRICT: on attempt 1 a correct decision shows only a verdict —
+                 the model explanation stays hidden until attempt 2 or until
+                 the whole activity is fully correct (3/3). */
+              if (attempts === 1){
+                fb.textContent = "Quyết định này đúng.";
+                fb.className = "feedback ok show";
+                box.dataset.solvedFirst = "1";
+              } else {
+                fb.textContent = dec.feedback;
+                fb.className = "feedback ok show";
+              }
               box.dataset.done = "1";
               opts.querySelectorAll(".option").forEach(function(o, oi){
                 o.disabled = true;
@@ -998,12 +1027,36 @@
               if (next) next.classList.remove("locked-dec");
               if (hd3State.done === 3 && !hd3State.finished){
                 hd3State.finished = true;
+                /* Activity fully correct: now reveal the model explanations
+                   for decisions that were solved on attempt 1 (verdict only). */
+                document.querySelectorAll(".decision").forEach(function(b, bi){
+                  if (b.dataset.solvedFirst === "1"){
+                    var f = b.querySelector(".feedback");
+                    if (f) f.textContent = HD3[bi].feedback;
+                  }
+                });
+                /* Practice redo only after successful completion (3/3). */
+                el("hd3-reset").style.display = "";
                 var doneBox = el("hd3-done");
                 doneBox.textContent = "Bạn đã hoàn thành ca trực. Nhớ ba cặp dễ nhầm: gây nôn bằng Ipecca là chống chỉ định trong ngộ độc methanol; ouabain tiêm thẳng vào tim áp dụng khi có trụy tim mạch; định lượng cyanid đo ở 580 nm, định lượng ethanol dùng phương pháp Nicloux.";
                 doneBox.classList.add("show");
               }
+            } else if (attempts === 1){
+              opts.querySelectorAll(".option").forEach(function(o){ o.classList.remove("wrong"); });
+              opts.querySelectorAll(".option")[selected.value].classList.add("wrong");
+              fb.innerHTML = "<strong>Phương án này chưa đúng.</strong> Hãy đọc kỹ lại lý thuyết rồi chọn lại phương án khác." + hintBoxHTML([HD3_HINTS[di]]);
+              fb.className = "feedback show";
             } else {
+              fb.textContent = dec.feedback;
               fb.className = "feedback bad show";
+              opts.querySelectorAll(".option").forEach(function(o, oi){
+                o.disabled = true;
+                if (oi === dec.correct) o.classList.add("correct");
+              });
+              checkBtn.disabled = true;
+              box.dataset.done = "1";
+              var next = el("dec-" + (di + 1));
+              if (next) next.classList.remove("locked-dec");
             }
           });
           box.appendChild(body);
@@ -1015,6 +1068,7 @@
         buildDecisions();
         el("hd3-score").textContent = "Quyết định đúng: 0/3";
         el("hd3-done").classList.remove("show");
+        el("hd3-reset").style.display = "none";
       }
       buildDecisions();
       el("hd3-reset").addEventListener("click", resetHD3);
